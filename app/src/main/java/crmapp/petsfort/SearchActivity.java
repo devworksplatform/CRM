@@ -703,15 +703,29 @@ public class SearchActivity extends AppCompatActivity {
 			filters.add(filterAND);
 		}
 
+		if (!normalizedSearch.isEmpty()) {
+			HashMap<String, String> productNameFilter = new HashMap<>();
+			productNameFilter.put("field", "product_name");
+			productNameFilter.put("operator", "contains");
+			productNameFilter.put("value", normalizedSearch);
+			filters.add(productNameFilter);
+
+			HashMap<String, String> productHsnFilter = new HashMap<>();
+			productHsnFilter.put("field", "product_hsn");
+			productHsnFilter.put("operator", "contains");
+			productHsnFilter.put("value", normalizedSearch);
+			filters.add(productHsnFilter);
+
+			HashMap<String, String> productCodeFilter = new HashMap<>();
+			productCodeFilter.put("field", "product_cid");
+			productCodeFilter.put("operator", "contains");
+			productCodeFilter.put("value", normalizedSearch);
+			filters.add(productCodeFilter);
+		}
+
 		// Create main HashMap
 		HashMap<String, Object> apiRequestData = new HashMap<>();
 		apiRequestData.put("filters", filters);
-		apiRequestData.put("filter_logic", "AND");
-		if (!normalizedSearch.isEmpty()) {
-			apiRequestData.put("search_value", normalizedSearch);
-			apiRequestData.put("search_fields", Arrays.asList(
-					"product_name", "product_id", "product_hsn", "product_cid", "product_desc"));
-		}
 		apiRequestData.put("limit", 1000);
 		apiRequestData.put("offset", 0);
 		apiRequestData.put("order_by", "product_name");

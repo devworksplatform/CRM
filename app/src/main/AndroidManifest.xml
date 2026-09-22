@@ -112,7 +112,7 @@
 			android:value="@integer/google_play_services_version" />
 		<provider
 			android:name="com.google.firebase.provider.FirebaseInitProvider"
-			android:authorities="crmapp.petsfort.firebaseinitprovider"
+			android:authorities="${applicationId}.firebaseinitprovider"
 			android:exported="false"
 			android:initOrder="100" />
 		<service
